@@ -1,0 +1,10 @@
+[Unit]
+Description=SIM7600CE Call Delivery Monitor Timer
+
+[Timer]
+OnBootSec=60
+OnUnitInactiveSec=20
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

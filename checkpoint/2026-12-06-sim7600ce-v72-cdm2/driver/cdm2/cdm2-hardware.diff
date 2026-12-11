@@ -1,0 +1,51 @@
+--- V72
++++ V72-CDM2
+@@ -1016,6 +1016,30 @@
+ static void handle_clcc(struct pvt* const pvt, const unsigned int call_idx, const unsigned int dir, const unsigned int state, const unsigned int mode,
+                         const tristate_bool_t mpty, const char* const number, const unsigned int type)
+ {
++
++    /* CDM2: observation only, no call state changes. */
++    if (pvt->is_simcom &&
++        dir == CALL_DIR_INCOMING &&
++        mode == CLCC_CALL_TYPE_VOICE) {
++
++        char cdm2_number[40] = {0};
++
++        for (unsigned int i = 0, j = 0;
++             number && i < 128 && number[i] &&
++             j < sizeof(cdm2_number) - 1;
++             ++i) {
++            if ((number[i] >= '0' && number[i] <= '9') ||
++                number[i] == '+') {
++                cdm2_number[j++] = number[i];
++            }
++        }
++
++        ast_log(LOG_NOTICE,
++                "[%s] CDM2_HW_STATE idx=%u state=%u src=%s\n",
++                PVT_ID(pvt), call_idx, state,
++                cdm2_number[0] ? cdm2_number : "unknown");
++    }
++
+     struct cpvt* cpvt = pvt_channel_find_by_call_idx(pvt, (int)call_idx);
+     int process_state = 1;
+ 
+@@ -3047,6 +3071,8 @@
+             return 0;
+ 
+         case RES_MISSED_CALL:
++            if (pvt->is_simcom)
++                ast_log(LOG_NOTICE, "[%s] CDM2_HW_MISSED\n", PVT_ID(pvt));
+             if (pvt->is_simcom) {
+                 ast_log(LOG_NOTICE,
+                     "[%s] V63_MODEM_MISSED_CALL\n",
+@@ -3156,6 +3182,8 @@
+             return at_response_cring(pvt, response);
+ 
+         case RES_RING:
++            if (pvt->is_simcom)
++                ast_log(LOG_NOTICE, "[%s] CDM2_HW_RING\n", PVT_ID(pvt));
+             ast_debug(2, "[%s] Receive RING\n", PVT_ID(pvt));
+             v63_incoming_probe(pvt);
+             break;

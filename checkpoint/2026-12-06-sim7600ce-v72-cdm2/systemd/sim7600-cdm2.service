@@ -1,0 +1,11 @@
+[Unit]
+Description=SIM7600CE Call Delivery Monitor
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+ExecStart=/usr/bin/python3.8 -I -B /volume2/docker/asterisk/qdc507-current/cdm2-sim7600/service.py
+TimeoutStartSec=70
+UMask=0077

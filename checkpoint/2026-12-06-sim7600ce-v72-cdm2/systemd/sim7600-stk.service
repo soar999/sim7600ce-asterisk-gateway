@@ -1,0 +1,17 @@
+[Unit]
+Description=SIM7600CE STK Authentication
+After=pkgctl-Docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+UMask=0077
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+ExecStart=/usr/bin/python3.8 -u -I -B /volume2/docker/asterisk/qdc507-16k-lab/sim7600-v71-stk/sim7600-stk-v715.py
+Restart=always
+RestartSec=2
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
