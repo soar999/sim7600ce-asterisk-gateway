@@ -1,0 +1,23 @@
+test_inspect_failure (__main__.StkTests.test_inspect_failure) ... ok
+test_recreated (__main__.StkTests.test_recreated) ... ok
+test_restart_same_id (__main__.StkTests.test_restart_same_id) ... ok
+test_stopped (__main__.StkTests.test_stopped) ... ok
+test_unchanged (__main__.StkTests.test_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.066s
+
+OK
+
+ANSWERED=PASS
+RING_SIGNAL_RECEIVED=PASS
+DELIVERY_UNCONFIRMED=PASS
+SIP_FAILED_SUSPECTED=PASS
+NO_CONTACT=PASS
+HW_NO_NAS_SUSPECTED=PASS
+CDM2_OFFLINE_TEST=PASS
+
+CONFIRMED_FAILURE_TEST=PASS
+NORMAL_RING_SUPPRESSION=PASS
+QUEUE_DEDUP_TEST=PASS
+PRODUCTION_SMS_SENT=0

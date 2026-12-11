@@ -1,0 +1,107 @@
+{
+  "raw_export_sha256": "5c7190debc08e4a28aedfd60bdd3a0f8cf3301258d0594aa05028769ffb7ee89",
+  "inventory_entries_verified": 19,
+  "driver_sha256": "05b6e4bba571f1b716503dad40ae3019ec442099d1db49ddd0ddb119d2c0adb1",
+  "effective_stk_execstart_version": "v716",
+  "disk_fragment_execstart_version": "v715",
+  "unchanged_against_local_20261206": {
+    "qdc507-current/cdm2-sim7600/service.py": {
+      "sha256": "ebb6aa029164846c244b2199d52db886155367e880dd91b059494516bde1b349",
+      "historical_path": "missedcall/service.py"
+    },
+    "qdc507-current/cdm2-sim7600/audit.py": {
+      "sha256": "a6b7e0963eb2665d844818b083b8268598c2542d17ac44f39dc9929a28d19532",
+      "historical_path": "missedcall/audit.py"
+    },
+    "systemd/sim7600-cdm2.service": {
+      "sha256": "86f7aeafcfa8dba5c0e946509ae6ba914401328c4ea17ea5213f8eee7f5d9a04",
+      "historical_path": "systemd/sim7600-cdm2.service"
+    },
+    "systemd/sim7600-cdm2.timer": {
+      "sha256": "af55302a613037da43458dfe7e40ee7aee05c79a831a58a49dcebd796dea16a1",
+      "historical_path": "systemd/sim7600-cdm2.timer"
+    },
+    "systemd/sim7600-stk.service": {
+      "sha256": "cdd430e4ff6155f96092c433ec2451153a3d91281bdca0d0bbdf3383b085ef4a",
+      "historical_path": "systemd/sim7600-stk.service"
+    },
+    "qdc507-16k-lab/sim7600-v72-build-20261206-132252/v63-incoming-patch.py": {
+      "sha256": "225974c72c7f2c6cc5370f8d3c97aadfd23907d0c51def20c36c5610a7c37810",
+      "historical_path": "driver/v72-build/v63-incoming-patch.py"
+    },
+    "qdc507-16k-lab/sim7600-v72-build-20261206-132252/v63-incoming.diff": {
+      "sha256": "bc76c66b1334dd5311be5676914142d3535b5dd43cd3e56d24da35a800348923",
+      "historical_path": "driver/v72-build/v63-incoming.diff"
+    },
+    "qdc507-16k-lab/sim7600-v72-build-20261206-132252/pinned-config.h": {
+      "sha256": "e33826cd5e986f80ce245f931d39b900efe40e6a3ceb6628e8a1884dcaf7afb7",
+      "historical_path": "driver/v72-build/pinned-config.h"
+    },
+    "qdc507-16k-lab/sim7600-cdm2-build-20261206-170147/at_response-v72-original.c": {
+      "sha256": "4b3200f0b199ee841db746ee7827e17e279aa2100df08d8f3a0891ff1f7d2102",
+      "historical_path": "driver/cdm2/at_response-v72-original.c"
+    },
+    "qdc507-16k-lab/sim7600-cdm2-build-20261206-170147/at_response-cdm2.c": {
+      "sha256": "515052f85b78e7d9736dc126d59ea7e868f0ea3d225b9f7043a9e46c58736f58",
+      "historical_path": "driver/cdm2/at_response-cdm2.c"
+    },
+    "qdc507-16k-lab/sim7600-cdm2-build-20261206-170147/cdm2-hardware.diff": {
+      "sha256": "5cbdc6e85869c27d099c6d46a88f8867cb3512abb0344017ea064a0e5f0a66f8",
+      "historical_path": "driver/cdm2/cdm2-hardware.diff"
+    },
+    "qdc507-16k-lab/sim7600-cdm2-build-20261206-170147/pinned-config.h": {
+      "sha256": "e33826cd5e986f80ce245f931d39b900efe40e6a3ceb6628e8a1884dcaf7afb7",
+      "historical_path": "driver/cdm2/pinned-config.h"
+    },
+    "qdc507-16k-lab/sim7600-cdm2-build-20261206-170147/sim7600-cdm2-monitor.py": {
+      "sha256": "fea1a3e7ea352f4d237f35f9f9a49bf9ad4d603cfc4a37d1aafbf5e56192d644",
+      "historical_path": "driver/cdm2/sim7600-cdm2-monitor.py"
+    }
+  },
+  "files": {
+    "stk/sim7600-stk-v716.py": {
+      "source": "qdc507-16k-lab/sim7600-v71-stk/sim7600-stk-v716.py",
+      "published_sha256": "2a7d7977bd484023ae695a8c7c083317de6361b561b6f80569f2d919a4dbc290",
+      "treatment": "unchanged",
+      "original_sha256": "2a7d7977bd484023ae695a8c7c083317de6361b561b6f80569f2d919a4dbc290"
+    },
+    "stk/v715-to-v716.diff": {
+      "source": "derived: historical public V715 blob 6dd0cc3f30a47ae557a18dd4de8dcae5b8c5991e and exported V716",
+      "published_sha256": "441877230227fe18daec37ff51aeae5b0400d90fec6fc22a527b5928f9380348",
+      "treatment": "generated diff"
+    },
+    "systemd/sim7600-stk.service.disk-snapshot.txt": {
+      "source": "systemd/sim7600-stk.service",
+      "published_sha256": "cdd430e4ff6155f96092c433ec2451153a3d91281bdca0d0bbdf3383b085ef4a",
+      "treatment": "unchanged",
+      "original_sha256": "cdd430e4ff6155f96092c433ec2451153a3d91281bdca0d0bbdf3383b085ef4a"
+    },
+    "routing/sim7600-extract.conf": {
+      "source": "routing/sim7600-extract.conf",
+      "published_sha256": "1d03b68560a2375d1b337260f3a9c3e503073d1c2cefc90de988ba0386440c36",
+      "treatment": "private SIP addresses replaced with RFC 5737 documentation addresses; not deployable",
+      "original_sha256": "0b0dcd637d1c4d551a4f8d7342cbf57b8e70e5b161ac40dc8ad963674d05af6e"
+    },
+    "routing/nas-extract.conf": {
+      "source": "routing/nas-extract.conf",
+      "published_sha256": "3b1cc037735917e9baead21d3273554c2a8d293bee3f5fa68b7cadb0b496a783",
+      "treatment": "private SIP addresses replaced with RFC 5737 documentation addresses; not deployable",
+      "original_sha256": "d0b432db1c96258accf1de24b339d9bccf7290144f686ae60646971ba0f447a3"
+    },
+    "tests/test_stk_generation.py": {
+      "source": "derived: STK-only tests from dual-modem candidate test_candidates.py",
+      "published_sha256": "39061904ab7c3c0205440c2229ce1c1b0bdc7471f4a556044afd4aecd06416b8",
+      "treatment": "adapted to actual exported V716 functions; QDC tests excluded"
+    },
+    "tests/OFFLINE-RESULTS.txt": {
+      "source": "local rerun on exported V716 and unchanged CDM2 source",
+      "published_sha256": "3b56b78003e11df5b41cfa35e0bc9728dd082e56d43c9dc07617af785d532043",
+      "treatment": "synthetic offline tests only"
+    },
+    "README.md": {
+      "source": "authored from export and historical comparison",
+      "published_sha256": "c3ce077407ec5349ad91214dac088e6fbb47a95af739a74eb1de514ae51d2cc9",
+      "treatment": "review documentation"
+    }
+  }
+}

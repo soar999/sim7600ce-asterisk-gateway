@@ -1,0 +1,303 @@
+--- sim7600-stk-v715.py
++++ sim7600-stk-v716.py
+@@ -89,20 +89,44 @@
+             p.unlink(missing_ok=True)
+ 
+ 
+-def secure_cli(command):
++def container_generation():
++    # Only runtime identity; never inspect or print container environment/credentials.
++    r = subprocess.check_output(
++        ["docker", "inspect", "--format",
++         "{{.Id}}|{{.State.StartedAt}}|{{.State.Pid}}|{{.State.Running}}", SIM],
++        text=True, timeout=5
++    ).strip().split("|")
++    if (len(r) != 4 or not re.fullmatch(r"[0-9a-f]{64}", r[0])
++            or not r[1] or not r[2].isdigit() or int(r[2]) <= 1
++            or r[3] != "true"):
++        raise RuntimeError("SIM_CONTAINER_NOT_READY")
++    return (r[0], r[1], int(r[2]))
++
++
++def require_generation(expected):
++    if container_generation() != expected:
++        raise RuntimeError("STK_CONTAINER_GENERATION_CHANGED")
++
++
++def secure_cli(command, expected=None, deadline=None):
++    if expected is not None:
++        require_generation(expected)
+     pid = subprocess.check_output(
+         ["docker", "inspect", "--format",
+          "{{.State.Pid}}", SIM],
+-        text=True
++        text=True, timeout=5
+     ).strip()
+ 
+     if not pid.isdigit() or int(pid) <= 1:
+         raise RuntimeError("SIM_CONTAINER_NOT_READY")
++
++    if expected is not None and int(pid) != expected[2]:
++        raise RuntimeError("STK_CLI_PID_CHANGED")
+ 
+     raw = subprocess.check_output(
+         ["docker", "exec", SIM,
+          "cat", "/proc/net/unix"],
+-        text=True
++        text=True, timeout=5
+     )
+ 
+     path = None
+@@ -124,7 +148,7 @@
+         resolved = subprocess.check_output(
+             ["docker", "exec", SIM,
+              "readlink", "-f", candidate],
+-            text=True
++            text=True, timeout=5
+         ).strip()
+ 
+         hostpath = (
+@@ -138,6 +162,9 @@
+     if path is None:
+         raise RuntimeError("ASTERISK_SOCKET_NOT_FOUND")
+ 
++    if expected is not None:
++        require_generation(expected)
++
+     with socket.socket(
+         socket.AF_UNIX, socket.SOCK_STREAM
+     ) as sock:
+@@ -158,6 +185,11 @@
+             if len(greeting) > 8192:
+                 raise RuntimeError("CLI_GREETING_INVALID")
+ 
++        if expected is not None:
++            require_generation(expected)
++        if deadline is not None and time.monotonic() >= deadline:
++            raise RuntimeError("SESSION_EXPIRED")
++
+         sock.sendall(
+             ("cli quit after " + command).encode()
+             + b"\0"
+@@ -176,6 +208,8 @@
+             if len(result) > 65536:
+                 raise RuntimeError("CLI_RESPONSE_TOO_LONG")
+ 
++        if expected is not None:
++            require_generation(expected)
+         return result.decode(errors="replace")
+ 
+ 
+@@ -183,7 +217,26 @@
+     assert Q.is_dir()
+ 
+ 
+-    uptime = secure_cli("core show uptime")
++    generation = container_generation()
++    last_checked = 0.0
++
++    def guard(force=False):
++        nonlocal last_checked
++        now = time.monotonic()
++        if force or now - last_checked >= 2:
++            require_generation(generation)
++            last_checked = time.monotonic()
++
++    def at(command):
++        guard(True)
++        result = secure_cli("quectel cmd sim7600ce " + command,
++                            expected=generation)
++        if "AT command queued" not in result:
++            raise RuntimeError("AT_QUEUE_FAILED")
++        guard()
++
++    uptime = secure_cli("core show uptime", expected=generation)
++    guard()
+ 
+     if "System uptime:" not in uptime:
+         raise RuntimeError("SECURE_CLI_CHECK_FAILED")
+@@ -208,23 +261,36 @@
+     proc = None
+     events = queue.Queue()
+     route_added = False
++    reader_closed = threading.Event()
+ 
+     def reader():
+-        for line in proc.stdout:
+-            if "[sim7600ce]" not in line:
++        try:
++            for line in proc.stdout:
++                if "[sim7600ce]" not in line:
++                    continue
++                events.put(line)
++        finally:
++            reader_closed.set()
++
++    def stream_guard(force=False):
++        guard(force)
++        if reader_closed.is_set() or proc.poll() is not None:
++            raise RuntimeError("LOG_STREAM_CLOSED")
++
++    def next_event(deadline):
++        while True:
++            stream_guard()
++            left = deadline - time.monotonic()
++            if left <= 0:
++                raise RuntimeError("SESSION_TIMEOUT")
++            try:
++                line = events.get(timeout=min(left, 2))
++            except queue.Empty:
+                 continue
+-            events.put(line)
+-
+-    def next_event(deadline):
+-        left = deadline - time.monotonic()
+-
+-        if left <= 0:
+-            raise RuntimeError("SESSION_TIMEOUT")
+-
+-        try:
+-            return events.get(timeout=left)
+-        except queue.Empty:
+-            raise RuntimeError("SESSION_TIMEOUT")
++            stream_guard()
++            if time.monotonic() >= deadline:
++                raise RuntimeError("SESSION_TIMEOUT")
++            return line
+ 
+     def check_urc(line):
+         if (
+@@ -240,9 +306,13 @@
+             raise RuntimeError("ENDPOINT_AUTH_UNVERIFIED")
+ 
+ 
++        guard()
++        # Fresh listener on this exact container, never replay earlier sessions.
++        now_ns = time.time_ns()
++        since = "%d.%09d" % divmod(now_ns, 1000000000)
+         proc = subprocess.Popen(
+-            ["docker", "logs", "--since", "0s",
+-             "-f", SIM],
++            ["docker", "logs", "--since", since,
++             "-f", generation[0]],
+             stdout=subprocess.PIPE,
+             stderr=subprocess.STDOUT,
+             text=True,
+@@ -253,15 +323,17 @@
+             target=reader, daemon=True
+         ).start()
+ 
++        stream_guard()
++        print("V716_GENERATION_WATCH=ACTIVE", flush=True)
+         print("READY=1", flush=True)
+ 
+         while True:
++            stream_guard()
+             try:
+                 line = events.get(timeout=2)
+             except queue.Empty:
+-                if proc.poll() is not None:
+-                    raise RuntimeError("LOG_STREAM_CLOSED")
+                 continue
++            stream_guard()
+ 
+             if (
+                 "V70_STK_STIN code=23"
+@@ -363,11 +435,16 @@
+ 
+         print("STK_REPLY_ROUTE=PASS", flush=True)
+ 
++        stream_guard(True)
++        if time.monotonic() >= deadline:
++            raise RuntimeError("SESSION_EXPIRED")
+         qid = enqueue(token)
++        stream_guard(True)
+ 
+         print("STK_QUEUE_ENQUEUED=PASS", flush=True)
+ 
+         while time.monotonic() < deadline:
++            stream_guard()
+ 
+             while not events.empty():
+                 check_urc(events.get_nowait())
+@@ -424,11 +501,15 @@
+             return int(m.group(1)) if m else None
+ 
+         def submit_once():
++            stream_guard(True)
++            if time.monotonic() >= session_deadline:
++                raise RuntimeError("SESSION_EXPIRED")
+             response = secure_cli(
+                 'quectel cmd sim7600ce '
+                 + r'AT+STGR=23,\"'
+                 + pin
+-                + r'\"'
++                + r'\"',
++                expected=generation, deadline=session_deadline
+             )
+ 
+             if (
+@@ -466,6 +547,7 @@
+             limit = time.monotonic() + 2
+ 
+             while time.monotonic() < limit:
++                stream_guard()
+                 try:
+                     line = events.get(
+                         timeout=max(
+@@ -475,6 +557,7 @@
+                 except queue.Empty:
+                     break
+ 
++                stream_guard()
+                 code = urc_code(line)
+ 
+                 if code is not None:
+@@ -557,21 +640,34 @@
+             print("STK_RETRY_LIMIT_REACHED=1", flush=True)
+ 
+     finally:
++        failed = False
+         if proc:
+-            proc.terminate()
+-            proc.wait()
+-
++            try:
++                if proc.poll() is None:
++                    proc.terminate()
++                try:
++                    proc.wait(timeout=3)
++                except subprocess.TimeoutExpired:
++                    proc.kill()
++                    proc.wait(timeout=3)
++            except Exception:
++                failed = True
++                print("V716_LOG_FOLLOWER_CLEANUP_FAILED", flush=True)
++
++        # Attempt all cleanup operations, even if one of them fails.
++        actions = []
+         if route_added:
+-            cli(
+-                NAS,
+-                "dialplan remove extension "
+-                + token + "@" + CTX
+-            )
+-
+-        cli(NAS, "database del stk-v71 " + token)
+-
+-        remove_pending(qid)
+-
++            actions.append(lambda: cli(NAS, "dialplan remove extension " + token + "@" + CTX))
++        actions.append(lambda: cli(NAS, "database del stk-v71 " + token))
++        actions.append(lambda: remove_pending(qid))
++        for cleanup in actions:
++            try:
++                cleanup()
++            except Exception:
++                failed = True
++                print("V716_SESSION_CLEANUP_FAILED", flush=True)
++        if failed:
++            raise RuntimeError("STK_CLEANUP_INCOMPLETE")
+         print("STK_TEST_CLEANUP_END", flush=True)
+ 
+ def stop_service(signum, frame):
