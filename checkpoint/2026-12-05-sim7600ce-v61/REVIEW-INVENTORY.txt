@@ -1,0 +1,37 @@
+Included source files:
+DRIVER-SHA256SUMS
+README.md
+config/VOICE-SMS-ROUTING.md
+patches/reproduce-v61.py
+source/sim7600ce-container-map.py
+source/sim7600ce-device-map.py
+source/sim7600ce-fix-v1-build.sh
+source/sim7600ce-fix-v2-build.sh
+source/sim7600ce-sms-route-v1.py
+source/sim7600ce-stk-pdu-capture.py
+source/sim7600ce-v2-audiofd-guard-build.sh
+source/sim7600ce-v3-at_command.c
+source/sim7600ce-v3-at_response.c
+source/sim7600ce-v3-chan_quectel.c
+source/sim7600ce-v3-chan_quectel.h
+source/sim7600ce-v3-channel.c
+source/sim7600ce-v3-cpvt.h
+source/sim7600ce-v3-monitor_thread.c
+source/sim7600ce-v3-onepass-20261118-patch.py
+source/sim7600ce-v3-onepass-20261118.sh
+source/sim7600ce-v3a-build-before-fix.sh
+source/sim7600ce-v3a-build.sh
+source/sim7600ce-v4-callbind-patch.py
+source/sim7600ce-v5-ringback-patch.py
+source/sim7600ce-v6-chan_quectel.c
+source/sim7600ce-v6-monitor_thread.c
+source/sim7600ce-v6-pcm-nonblock-patch.py
+source/sim7600ce-v6-tty.c
+source/sim7600ce-v6-tty.h
+source/sim7600ce-voice-test-route.py
+
+Excluded files requiring review:
+
+
+Expected sources not included:
+
