@@ -1,0 +1,22 @@
+{
+  "PRODUCTION-PINS.json": "beb8bff02250509b2d2bf6a7e29758a33aca640dd306e6a09479c7213f0442ac",
+  "live/call-live-worker.py": "64f6c9a280b939fb348ed25be446f06fa3863e53704624b9a57c44ebfb471f81",
+  "live/sim7600-v74-live.py": "94a04eb544d24cac92e4f8cea5a41a6905211bfc943e46e2f0085f14edc48469",
+  "live/v74-live-install.json": "84b2ec76f8c296a6bc9b4845cca2fc8812fc039fd756754e34bfdcfbcf2ce62f",
+  "routing/mc-answer-v1.txt": "5b67a75c59f3a380dd135e95ba8608f6f4e39ef392aba55ff3becb8231b74c2a",
+  "routing/mc-end-v1.txt": "64be2915ae5eb3b7761f4bb3e3703dc19bfc6ae3088c4880f76331cc006d9dbd",
+  "routing/mc-start-v1.txt": "21fb65a8dc9d31a708425e77d2679e9d20ec0d590b0c262bafd3f5a1fcd126f9",
+  "routing/sim7600-trunk-inbound.txt": "ad869b18b6345d37685e9136bd090f7bf605f89f575065e00fa1337ca6794d49",
+  "routing/sim7600-v74-event.txt": "3122a986f85f9251c6ef8e4761da54004a024b1e800f2289828da420c4b38b56",
+  "shadow/activate.py": "6f911a24914de9bd0e39a80a994f78cf093d9b76bbced212c5f7203f049069ee",
+  "shadow/call-event.py": "4a05af3a1da1a33e99caf3b5ddacde8974ff2a28acf334e1ecc690c24cabbaa8",
+  "shadow/shadow-r4-service.before-live": "8d678bd5efa9803a55713c3c90fcc5659713935bc0c13628495c39caeed0855e",
+  "systemd/sim7600-v74-call-live-retry.timer": "54fde57757e6ab47700a42b92342e3d77b33538d30cc06f2870b656a886217cf",
+  "systemd/sim7600-v74-call-shadow.path": "e66fcee195cedaefacc4a8da862164fb34e68cec199b80fd33855c9d9bc96599",
+  "systemd/sim7600-v74-call-shadow.service": "3cb16b37d326ce542e7ef188f08c4e4e34606f5cd74a5fdb1a1671ce6b482b11",
+  "systemd/sim7600-v74-usb-sync.path.txt": "782d72d8b423d5105429c7624518caa1dae6aa0b8ee1207af81c4e87c9038277",
+  "systemd/sim7600-v74-usb-sync.service.txt": "55c3251335cc7285f65115d91f1e9bdc89ed37c77db52967a5dd80acbf3050fd",
+  "udev/rules.d-89-sim7600-v74-usb.rules": "5be4b6ae0ad2f7d44ff459c4cf63fc2d4f179a34470b42aad7f88fb04539e139",
+  "usb/sim7600-device-sync-v73.py": "db82308312e751fe950c8c4640f8dba009c83244a3eafca414a39e5548b22c04",
+  "usb/sim7600-v74-usb-event.py": "3074111c107304c0d1f39d0e601a0f2d62917b52d372e04ff355d2b7da48d46b"
+}

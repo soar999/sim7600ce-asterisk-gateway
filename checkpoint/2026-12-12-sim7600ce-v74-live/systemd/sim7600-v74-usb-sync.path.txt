@@ -1,0 +1,10 @@
+# /etc/systemd/system/sim7600-v74-usb-sync.path
+[Unit]
+Description=SIM7600CE V74 USB event wakeup
+
+[Path]
+PathExists=/run/sim7600-v74-usb.pending
+Unit=sim7600-v74-usb-sync.service
+
+[Install]
+WantedBy=multi-user.target

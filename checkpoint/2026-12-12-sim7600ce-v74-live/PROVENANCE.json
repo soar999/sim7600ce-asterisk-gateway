@@ -1,0 +1,39 @@
+{
+  "archive_type": "source review, not deployment package",
+  "base_commit": "bb5d7462a5c12617ad4a62ed0aa6d09ecc4c3480",
+  "date": "2026-12-12",
+  "driver": "V72/CDM2-family, driver unchanged during V74 call activation",
+  "driver_sha256": "86f15a15ac42d0031b19d937b8292bb2991b0b857604f46390dc95df9d7318ed",
+  "export_members": 21,
+  "live_install": {
+    "consumer": "7ace9f56b2322ca2a80f35540af17ecdbd4194eb0d99c6867f42e48d0878d6a7",
+    "cutoff": 1797078862,
+    "live": "3cb16b37d326ce542e7ef188f08c4e4e34606f5cd74a5fdb1a1671ce6b482b11",
+    "retry": "54fde57757e6ab47700a42b92342e3d77b33538d30cc06f2870b656a886217cf",
+    "shadow": "8d678bd5efa9803a55713c3c90fcc5659713935bc0c13628495c39caeed0855e",
+    "tick": "5eab3ad8e3ae378d5299e570d04aa2464ec20ac58ee5a89503a5b1125ad7ce05",
+    "worker": "64f6c9a280b939fb348ed25be446f06fa3863e53704624b9a57c44ebfb471f81"
+  },
+  "production_cdm2_timer": "inactive and disabled at export",
+  "production_pins": {
+    "extensions.conf": "52e7981e24a8f82f5caaf8cacbe1b28e44bb7b0ab3a7ddab2d7f538b960c25b0",
+    "nas_ports.py": "709f8284cdb991b5466bedf6d99ce3cd911495f8b148a892451397543fb5979b",
+    "qdc507-sms-queue-deliver-pinned.py": "7ace9f56b2322ca2a80f35540af17ecdbd4194eb0d99c6867f42e48d0878d6a7",
+    "qdc507-sms-tick.py": "5eab3ad8e3ae378d5299e570d04aa2464ec20ac58ee5a89503a5b1125ad7ce05",
+    "qdc507-v44-runtime.py": "03785826f6565121c8ea6658f395577406c089ffb800667c7407a4187c9e46ee"
+  },
+  "shared_qdc507_reference_commit": "659d28517ab250fe769baad2a82cf977baceef92",
+  "source_export_sha256": "1066c733af005f198a55da37adf104fecfd870ac423d108552394d45bc22bd93",
+  "stk": "V716 retained; not re-exported in this package",
+  "unverified": [
+    "installed USB worker.py byte equality (installer source exported, not separate installed copy)",
+    "original R3 ZIP bytes (member sources exported, not original ZIP)",
+    "real NO_CONTACT call and handset receipt",
+    "real USB remove/add and call recovery",
+    "actual systemd retry scheduling under failure",
+    "post-reboot full-chain behavior",
+    "long-term stability"
+  ],
+  "verified_source_members": 20,
+  "version": "V7.4 Live Candidate"
+}

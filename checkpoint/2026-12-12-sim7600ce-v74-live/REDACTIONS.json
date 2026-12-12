@@ -1,0 +1,76 @@
+{
+  "changes": [
+    {
+      "file": "shadow/activate.py",
+      "original_sha256": "6f911a24914de9bd0e39a80a994f78cf093d9b76bbced212c5f7203f049069ee",
+      "published_sha256": "b46e205a9168cbb838aec5b21c643e40ec1362ecc1b824fda2b63c5f4c2ff6d0",
+      "changes": [
+        {
+          "category": "private staging directory suffix",
+          "occurrences": 1
+        },
+        {
+          "category": "private staging directory suffix",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "file": "systemd/sim7600-v74-usb-sync.service.txt",
+      "original_sha256": "55c3251335cc7285f65115d91f1e9bdc89ed37c77db52967a5dd80acbf3050fd",
+      "published_sha256": "538ca3f8327d33ada3a3732d822165e3d4c33da133acc75e21f6568b45c85be9",
+      "changes": [
+        {
+          "category": "private staging directory suffix",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "file": "udev/rules.d-89-sim7600-v74-usb.rules",
+      "original_sha256": "5be4b6ae0ad2f7d44ff459c4cf63fc2d4f179a34470b42aad7f88fb04539e139",
+      "published_sha256": "fe114068cdcea06b54e05e684694d03532a9a45bad7d52fe5c070705f2702c5d",
+      "changes": [
+        {
+          "category": "example USB topology",
+          "occurrences": 6
+        }
+      ]
+    },
+    {
+      "file": "usb/sim7600-device-sync-v73.py",
+      "original_sha256": "db82308312e751fe950c8c4640f8dba009c83244a3eafca414a39e5548b22c04",
+      "published_sha256": "64feb2459d79628205b91bbde4440c30ce2f44af3e7f55a15208a671f8f3e253",
+      "changes": [
+        {
+          "category": "example USB topology",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "file": "usb/sim7600-v74-usb-event.py",
+      "original_sha256": "3074111c107304c0d1f39d0e601a0f2d62917b52d372e04ff355d2b7da48d46b",
+      "published_sha256": "eda6c90546b090086a3adce1b25b29a99e057f4670b4ea13dd6bd222c26b170e",
+      "changes": [
+        {
+          "category": "private staging directory suffix",
+          "occurrences": 1
+        },
+        {
+          "category": "example USB topology",
+          "occurrences": 8
+        },
+        {
+          "category": "example USB topology",
+          "occurrences": 1
+        },
+        {
+          "category": "example USB topology",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Physical USB topology and transient staging directory suffixes replaced by examples. Standard project paths, model-wide USB VID/PID, interface roles, and historical integrity pins retained. No call records or credentials were included in the input export. Original hashes are historical provenance, not public-build targets."
+}

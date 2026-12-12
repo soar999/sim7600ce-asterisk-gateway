@@ -1,0 +1,5 @@
+# SIM7600CE physical USB port only; enqueue wakeup, never run recovery in udev.
+ACTION=="add", SUBSYSTEM=="tty", KERNEL=="ttyUSB*", DEVPATH=="*/1-9.2/1-9.2:1.*/*", RUN+="/bin/touch /run/sim7600-v74-usb.pending"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", KERNEL=="1-9.2", RUN+="/bin/touch /run/sim7600-v74-usb.pending"
+ACTION=="remove", SUBSYSTEM=="tty", KERNEL=="ttyUSB*", DEVPATH=="*/1-9.2/1-9.2:1.*/*", RUN+="/bin/touch /run/sim7600-v74-usb.pending"
+ACTION=="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", KERNEL=="1-9.2", RUN+="/bin/touch /run/sim7600-v74-usb.pending"

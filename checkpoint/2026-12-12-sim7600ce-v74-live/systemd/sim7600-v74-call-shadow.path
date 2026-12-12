@@ -1,0 +1,7 @@
+[Unit]
+Description=SIM7600 V74 event path
+[Path]
+PathExistsGlob=/volume2/docker/asterisk/qdc507-current/v2/sim7600-v74-events/inbox/*.json
+Unit=sim7600-v74-call-shadow.service
+[Install]
+WantedBy=multi-user.target

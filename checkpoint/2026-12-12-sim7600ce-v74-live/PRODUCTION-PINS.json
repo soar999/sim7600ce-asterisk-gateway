@@ -1,0 +1,7 @@
+{
+  "extensions.conf": "52e7981e24a8f82f5caaf8cacbe1b28e44bb7b0ab3a7ddab2d7f538b960c25b0",
+  "nas_ports.py": "709f8284cdb991b5466bedf6d99ce3cd911495f8b148a892451397543fb5979b",
+  "qdc507-sms-queue-deliver-pinned.py": "7ace9f56b2322ca2a80f35540af17ecdbd4194eb0d99c6867f42e48d0878d6a7",
+  "qdc507-sms-tick.py": "5eab3ad8e3ae378d5299e570d04aa2464ec20ac58ee5a89503a5b1125ad7ce05",
+  "qdc507-v44-runtime.py": "03785826f6565121c8ea6658f395577406c089ffb800667c7407a4187c9e46ee"
+}

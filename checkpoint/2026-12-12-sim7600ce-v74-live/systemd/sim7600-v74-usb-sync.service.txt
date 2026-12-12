@@ -1,0 +1,15 @@
+# /etc/systemd/system/sim7600-v74-usb-sync.service
+[Unit]
+Description=SIM7600CE V74 event-driven USB node reconciliation
+After=local-fs.target
+RequiresMountsFor=/volume2/docker/asterisk/qdc507-16k-lab/sim7600-v73-deploy-EXAMPLE
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+TimeoutStartSec=75
+ExecStart=/usr/bin/python3.8 -I -B /volume2/docker/asterisk/qdc507-16k-lab/sim7600-v74-usb-event/worker.py --worker
+
+[Install]
+WantedBy=multi-user.target

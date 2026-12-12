@@ -1,0 +1,6 @@
+[Unit]
+Description=SIM7600 V74 deferred event retry (armed on error only)
+[Timer]
+OnActiveSec=30s
+AccuracySec=1s
+Unit=sim7600-v74-call-shadow.service

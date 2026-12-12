@@ -1,0 +1,17 @@
+[ Context 'mc-end-v1' created by 'pbx_config' ]
+  's' =>            1. GotoIf($["${MCV1_DONE}"="1"]?done)         [extensions.conf:901]
+                    2. Set(MCV1_DONE=1)                           [extensions.conf:902]
+                    3. Set(MCV1_WAIT=$[${EPOCH}-${MCV1_T0}])      [extensions.conf:903]
+                    4. Verbose(1,CDM2_END gw=${MCV1_GW} uid=${MCV1_UID} status=${DIALSTATUS} ring_ms=${RINGTIME_MS} answered=${MCV1_ANSWERED} cause=${HANGUPCAUSE} wait=${MCV1_WAIT} cloud=${CDM2_CLOUD}) [extensions.conf:904]
+                    5. GotoIf($["${MCV1_ANSWERED}"="1"]?answered) [extensions.conf:905]
+                    6. GotoIf($["${DIALSTATUS}"="ANSWER"]?answered) [extensions.conf:906]
+                    7. Verbose(1,MCV1_MISSED gw=${MCV1_GW} src=${MCV1_SRC} uid=${MCV1_UID} status=${DIALSTATUS} cause=${HANGUPCAUSE} wait=${MCV1_WAIT}) [extensions.conf:907]
+                    8. GotoIf($["${MCV1_MODE}"!="live"]?done)     [extensions.conf:908]
+                    9. GotoIf($["${DB(missedcall/mode)}"!="live"]?done) [extensions.conf:909]
+                    10. NoOp(LEGACY_MISSEDCALL_DISABLED)          [extensions.conf:910]
+                    11. Gosub(sim7600-v74-event,s,1)              [extensions.conf:911]
+                    12. Goto(done)                                [extensions.conf:912]
+     [answered]     13. Verbose(1,MCV1_ANSWERED gw=${MCV1_GW} uid=${MCV1_UID}) [extensions.conf:913]
+     [done]         14. Return()                                  [extensions.conf:914]
+
+-= 1 extension (14 priorities) in 1 context. =-

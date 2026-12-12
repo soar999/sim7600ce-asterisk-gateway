@@ -1,0 +1,5 @@
+[ Context 'mc-answer-v1' created by 'pbx_config' ]
+  's' =>            1. ExecIf($["${MASTER_CHANNEL(MCV1_ARMED)}"="1"]?Set(MASTER_CHANNEL(MCV1_ANSWERED)=1)) [extensions.conf:897]
+                    2. Return()                                   [extensions.conf:898]
+
+-= 1 extension (2 priorities) in 1 context. =-

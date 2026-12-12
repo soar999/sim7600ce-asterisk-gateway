@@ -1,0 +1,10 @@
+[ Context 'sim7600-v74-event' created by 'pbx_config' ]
+  's' =>            1. GotoIf($["${MCV1_GW}"!="SIM7600CE"]?done)  [extensions.conf:999]
+                    2. GotoIf($["${CDM2_V74_NO_CONTACT}"!="1"]?done) [extensions.conf:1000]
+                    3. GotoIf($["${RINGTIME_MS}"!=""]?done)       [extensions.conf:1001]
+                    4. Set(AGISIGHUP=no)                          [extensions.conf:1002]
+                    5. Set(AGIEXITONHANGUP=no)                    [extensions.conf:1003]
+                    6. AGI(/var/spool/asterisk/sim7600-v74-events/call-event.py,/var/spool/asterisk/sim7600-v74-events/inbox,${MCV1_GW},${CDM2_V74_NO_CONTACT},${MCV1_ANSWERED},${DIALSTATUS},${RINGTIME_MS},${MCV1_SRC},${MCV1_T0}) [extensions.conf:1004]
+     [done]         7. Return()                                   [extensions.conf:1005]
+
+-= 1 extension (7 priorities) in 1 context. =-
